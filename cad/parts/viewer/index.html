@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>B601 arms on breadboards</title>
+<style>
+:root{--bg:#eceef0;--card:#fffffff0;--fg:#1b1f23;--mut:#5d666f;--line:#cfd5da}
+@media(prefers-color-scheme:dark){:root{--bg:#181b1f;--card:#22272cf0;--fg:#e8ebee;--mut:#9aa4ad;--line:#3a424a}}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui}
+#c{position:fixed;top:16px;left:16px;width:232px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;max-height:calc(100vh - 62px);overflow-y:auto}
+h1{font-size:15px;margin:0 0 8px}label{display:flex;gap:8px;align-items:center;padding:2px 0}
+i{width:12px;height:12px;border-radius:2px;border:1px solid var(--line)}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:5px;padding:5px;cursor:pointer}button:hover{border-color:var(--fg)}
+p{margin:8px 0 0;color:var(--mut);font-size:12.5px}
+.t{position:fixed;transform:translate(-50%,-50%);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:12.5px;white-space:nowrap;pointer-events:none}
+</style><div id="c"><h1>B601 arms on breadboards</h1><div id="p"></div><div class="v" id="v"></div><b>Folding surface</b><div class="v" id="f"></div>
+<p id="s">Loading models</p></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';import{STLLoader}from'three/addons/loaders/STLLoader.js';
+T.Object3D.DEFAULT_UP.set(0,0,1);const IN=25.4,dark=matchMedia('(prefers-color-scheme:dark)').matches;
+const S=new T.Scene();S.background=new T.Color(dark?0x181b1f:0xeceef0);
+const cam=new T.PerspectiveCamera(35,innerWidth/innerHeight,5,8000),r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(devicePixelRatio);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.append(r.domElement);
+S.add(new T.HemisphereLight(0xffffff,0x8a8f95,1.6));const sun=new T.DirectionalLight(0xffffff,2.2);sun.position.set(-300,700,1300);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-900,right:900,top:900,bottom:-900,near:100,far:3000});sun.shadow.bias=-.0005;sun.shadow.normalBias=1.5;S.add(sun);
+const G={};const grp=n=>G[n]??(S.add(G[n]=new T.Group()),G[n]);const mat=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.1,...o});
+const add=(n,g,m,x=0,y=0,z=0)=>{const k=new T.Mesh(g,m);k.position.set(x,y,z);k.castShadow=k.receiveShadow=true;grp(n).add(k);return k};
+const inst=(n,g,m,P)=>{const k=new T.InstancedMesh(g,m,P.length),M=new T.Matrix4();P.forEach((p,i)=>k.setMatrixAt(i,M.makeTranslation(...p)));k.castShadow=k.receiveShadow=true;grp(n).add(k)};
+const cyl=(d,h,s=20)=>new T.CylinderGeometry(d/2,d/2,h,s).rotateX(Math.PI/2);
+// boards: 24 in square, 0.98 in thick, 23 x 23 holes, back edge 4 in behind the base line
+const holes=[];for(const s of[1,-1]){add('boards',new T.BoxGeometry(609.6-1,609.6-1,24.9),mat(0xb9bec3,{metalness:.35,roughness:.5}),203.2,s*304.8,-12.45);
+ for(let i=1;i<24;i++)for(let j=1;j<24;j++)holes.push([-101.6+i*IN,s*j*IN,.15])}
+inst('boards',cyl(6.35,.3,14),new T.MeshBasicMaterial({color:0x24282c}),holes);
+const PT=19.05,PX=274.5;add('towel',new T.BoxGeometry(300,300,3),mat(0x6fa8c9,{roughness:1}),PX,0,PT+1.6);
+// folding surfaces: 15 x 20 in, every one built up to the same 3/4 in height
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const noise=(g,w,h,n,cs,l)=>{for(let i=0;i<n;i++){g.fillStyle=cs[i%cs.length];g.fillRect(Math.random()*w,Math.random()*h,l,1+Math.random()*2)}};
+const SF={Wood:tex(800,600,(g,w,h)=>{g.fillStyle='#b98a56';g.fillRect(0,0,w,h);noise(g,w,h,2600,['#a87846','#c79a66','#b18050'],150)}),
+Tile:tex(800,600,(g,w,h)=>{g.fillStyle='#8d9290';g.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<3;j++){g.fillStyle=['#e9ece9','#e2e6e3','#edf0ed'][(i+j)%3];g.fillRect(i*200+4,j*200+4,192,192)}}),
+Carpet:tex(800,600,(g,w,h)=>{g.fillStyle='#5b6470';g.fillRect(0,0,w,h);noise(g,w,h,60000,['#4a525c','#6d7783','#59626d','#7b8591'],2)}),
+Cloth:tex(800,600,(g,w,h)=>{g.fillStyle='#d8d2c4';g.fillRect(0,0,w,h);g.fillStyle='#c3bcab';for(let i=0;i<w;i+=8)g.fillRect(i,0,2,h);for(let j=0;j<h;j+=8)g.fillRect(0,j,w,2)})};
+const ply=mat(0xc9a26b,{roughness:.9}),topm=new T.MeshStandardMaterial({roughness:.8});const pm=add('panel',new T.BoxGeometry(508,381,PT).rotateZ(Math.PI/2),[ply,ply,ply,ply,topm,ply],PX,0,PT/2);
+const surf=n=>{topm.map=SF[n];topm.roughness={Wood:.6,Tile:.2,Carpet:1,Cloth:1}[n];topm.needsUpdate=true;document.querySelectorAll('#f button').forEach(b=>b.style.borderColor=b.textContent==n?'var(--fg)':'')};
+const FS=[],B=[254,-254],wash=[],head=[],sock=[];for(const b of B)for(const x of[-2,0,2])for(const y of[-3,3]){const p=[x*IN,b+y*IN];FS.push(p)}
+for(const y of[-3,-2,2,3])FS.push([-3*IN,y*IN]);for(const x of[1,19])for(const y of[-3,-1,1,3])FS.push([x*IN,y*IN]);for(const x of[4,5,17,18])for(const y of[-11,11])FS.push([x*IN,y*IN]);for(const p of FS){wash.push([...p,13.05]);head.push([...p,17.03]);sock.push([...p,20.25])}
+inst('screws',cyl(16,1.6,28),mat(0xd9a441,{metalness:.5,roughness:.35}),wash);inst('screws',cyl(9.5,6.35,24),mat(0xd9a441,{metalness:.5,roughness:.35}),head);inst('screws',cyl(5.5,.3,6),mat(0x2a2416),sock);
+const L=new STLLoader(),bust=()=>'?v='+Date.now(),P=await(await fetch('params.json'+bust())).json();
+// live pieces: every model file is checked once a second and swapped in place when it is saved again
+const live=[],stamp=async u=>{const h=await fetch(u,{method:'HEAD',cache:'no-store'});return h.ok?h.headers.get('last-modified')+h.headers.get('content-length'):null};
+const piece=(file,n,m,at=[0])=>{grp(n);const q={file,n,m,at,ks:[],st:null};live.push(q);return q};
+const sync=async(q,flash)=>{const u='models/'+q.file,st=await stamp(u);if(!st){if(q.ks.length){q.ks.forEach(k=>G[q.n].remove(k));q.ks=[];q.st=null}return}if(st==q.st)return;
+ const g=await L.loadAsync(u+bust());if(!g.attributes.position?.count)return;q.st=st;q.ks.forEach(k=>{G[q.n].remove(k);k.geometry.dispose()});q.ks=q.at.map(y=>add(q.n,g,q.m,0,y,0));
+ if(flash){note('Updated: '+q.file.replace('.stl','').replaceAll('_',' '));q.m.emissive.set(0xffffff);q.m.emissiveIntensity=.55;setTimeout(()=>q.m.emissiveIntensity=0,900)}};
+const note=t=>document.getElementById('s').textContent=t;
+piece('plate.stl','plates',mat(0xe2703a),B);
+for(const[n,g]of[['coupler_front','couplers'],['stop_back_left','stops'],['stop_back_right','stops'],['stop_front_left','stops'],['stop_front_right','stops']])piece(n+'.stl',g,mat(g=='couplers'?0x3f9b8f:0x8a6bb5));
+for(const[n,g,c,o]of[['camera_pole','camera',0xc4c9ce,{metalness:.5,roughness:.4}],['mast_foot','camera',0xc2527a],['camera_sleeve','camera',0xd97b9c],['camera_cradle','camera',0xc2527a],['camera_body','camera',0x23272b],['camera_bolts','screws',0xd9a441,{metalness:.5,roughness:.35}]])piece(n+'.stl',g,mat(c,o));
+// wrist cameras (make_wrist_camera.py, place_wrist_camera.py): innomaker U20CAM-1080P on Seeed's UVC32 mount, changed to fit
+for(const a of['L','R'])for(const[n,g,c]of[['mount','wrist',0x7fb03a],['board','wrist',0x1d6b3a],['lens','wrist',0x1b1d20],['cable','wrist',0x5573a3],['screws','screws',0xd9a441]])piece('wrist'+a+'_'+n+'.stl',g,mat(c));
+// what the C920 sees: 70.42 x 43.3 deg (Logitech's C920 figure), lens 55 deg down
+const LENS=[44.9,0,848.9],SEE=[272.3,0,0];{const l=new T.Vector3(...LENS),c=new T.PerspectiveCamera(43.3,16/9,1,9);c.up.set(0,0,1);c.position.copy(l);c.lookAt(...SEE);c.updateMatrixWorld();const q=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>{const d=new T.Vector3(x,y,.5).unproject(c).sub(l);return l.clone().addScaledVector(d,(PT-l.z)/d.z)});
+const pts=[];for(let i=0;i<4;i++)pts.push(l,q[i],q[i],q[(i+1)%4]);grp('sight').add(new T.LineSegments(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xc2527a})))}
+for(const q of P.parts)piece(q.file,'arms',mat(new T.Color().setRGB(...q.color,T.SRGBColorSpace),{roughness:.5}));
+// rest of the system: table, power, computer side, cables (make_power_box.py, make_system.py)
+const SYS=await(await fetch('system.json'+bust())).json();for(const{file,group,color,...o}of SYS.parts)piece(file,group,mat(color,o));
+await Promise.all(live.map(q=>sync(q).catch(()=>{})));
+const parts=[['plates','New base plates',0xe2703a],['couplers','Front coupler',0x3f9b8f],['stops','Corner stops',0x8a6bb5],['panel','Folding surface',0xb98a56],['camera','Camera mast and back coupler',0xc2527a],['sight','What the camera sees',0xc2527a],['wrist','Wrist cameras and mounts',0x7fb03a],['screws','Screws and washers',0xd9a441],['boards','Breadboards',0xb9bec3],['arms','Arms',0x222624],['towel','Towel, 30 x 30 cm',0x6fa8c9],['sizes','Sizes',0x3b82c4]];
+parts.push(['power','Power, stops and boards',0xd98a2b],['cables','Cables',0x5573a3],['computer','Hub, laptop and lamp',0x30353b],['table','Table, clamps and laptop stand',0x9b7b58]);
+// dimension lines
+const lab=[];const dim=(a,b,t)=>{const l=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(...a),new T.Vector3(...b)]),new T.LineBasicMaterial({color:0x3b82c4}));grp('sizes').add(l);const e=document.createElement('div');e.className='t';e.textContent=t;document.body.append(e);lab.push([e,new T.Vector3(...a).lerp(new T.Vector3(...b),.5)])};
+dim([-135,-254,2],[-135,254,2],'20 in (51 cm) between arms');dim([545,-609.6,0],[545,609.6,0],'48 in (122 cm)');dim([-101.6,-645,0],[508,-645,0],'24 in (61 cm)');
+const o=new OrbitControls(cam,r.domElement);o.enableDamping=true;
+const V={Overview:[[-1950,-1800,1650],[200,0,420]],Top:[[203,0,2250],[204,0,0]],'Base close-up':[[-330,-30,330],[0,254,15]],Surface:[[-420,-520,760],[235,0,0]],'Lift-out':[[-900,-900,800],[235,0,90]],'From the front':[[1850,0,620],[200,0,90]],'Camera mast':[[1750,-1350,1000],[0,0,590]],'Camera bracket':[[330,-330,1010],[0,0,880]],'Camera view':[LENS,SEE,43.3]};
+Object.assign(V,{'Full system':[[2900,-1900,1700],[150,60,150]],'Under the front edge':[[1500,-700,-420],[430,-250,-90]],'Power box':[[-420,1150,420],[150,660,-10]],'E-stop side':[[-330,-1150,560],[40,-480,0]]});
+Object.assign(V,{'Wrist camera':[[700,560,330],[424,205,120]],'Wrist view':[[424.5,243.8,153.1],[424.5,158.9,29.4],59.6,[0,.825,-.566]]});
+const go=n=>{const up=n=='Lift-out'?170:0;G.panel.position.z=up;G.towel.position.z=up;const[a,b,fv,uv]=V[n];cam.fov=fv||35;cam.updateProjectionMatrix();const k=fv?1:Math.max(1,1.5/cam.aspect);cam.up.set(...(uv||(n=='Top'?[1,0,0]:[0,0,1])));o.target.set(...b);cam.position.set(...a).sub(o.target).multiplyScalar(k).add(o.target);o.update()};
+const H=new URLSearchParams(location.hash.slice(1)),hide=(H.get('hide')||'').split(',');
+for(const[n,t,c]of parts){const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('i');i.type='checkbox';i.checked=G[n].visible=!hide.includes(n);i.onchange=()=>G[n].visible=i.checked;s.style.background='#'+c.toString(16).padStart(6,'0');l.append(i,s,t);document.getElementById('p').append(l)}
+for(const n in V){const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(n);document.getElementById('v').append(b)}
+for(const n in SF){const b=document.createElement('button');b.textContent=n;b.onclick=()=>surf(n);document.getElementById('f').append(b)}surf(SF[H.get('surface')]?H.get('surface'):'Wood');
+go(V[H.get('view')]?H.get('view'):'Overview');note('Live: pieces update as they are saved.');
+const me=await stamp('index.html'),sv=sessionStorage.getItem('cam');if(sv){const c=JSON.parse(sv);sessionStorage.removeItem('cam');cam.up.fromArray(c.u);cam.position.fromArray(c.p);o.target.fromArray(c.t);o.update()}
+(async function tick(){try{if(await stamp('index.html')!=me){sessionStorage.setItem('cam',JSON.stringify({u:cam.up.toArray(),p:cam.position.toArray(),t:o.target.toArray()}));location.reload();return}
+ for(const q of live)await sync(q,true).catch(()=>{})}catch{note('Viewer server stopped.')}setTimeout(tick,1000)})();
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight)});r.setSize(innerWidth,innerHeight);
+const w=new T.Vector3();r.setAnimationLoop(()=>{o.update();r.render(S,cam);for(const[e,p]of lab){w.copy(p).project(cam);e.style.display=G.sizes.visible&&w.z<1?'':'none';e.style.left=(w.x+1)/2*innerWidth+'px';e.style.top=(1-w.y)/2*innerHeight+'px'}});
+</script></html>

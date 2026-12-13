@@ -1,0 +1,513 @@
+{
+ "source": "cad/parts/viewer (outputs of cad/parts/make_*.py); spec frame, mm",
+ "note": "Seeed-derived parts are not committed: scripts/setup/build_cad.py builds them into third_party/seeed_derived/; their reference hashes are listed under seeed_derived",
+ "files": [
+  {
+   "path": "camera_body.stl",
+   "size": 53484,
+   "sha256": "31fdc18d0c90a30fe3a309cec82f57f7e0abc8a3a53c88026890df20935b636b"
+  },
+  {
+   "path": "camera_bolts.stl",
+   "size": 350084,
+   "sha256": "183a50846ecf488c0863dced18ff077030088dba9ac5ab3a8f5631c7efebfc1d"
+  },
+  {
+   "path": "camera_cradle.stl",
+   "size": 78284,
+   "sha256": "2ed5dac490019b3f480f5309668c7aa6edc0dfa07288d52c5dd7511764dd3a59"
+  },
+  {
+   "path": "camera_pole.stl",
+   "size": 27284,
+   "sha256": "77b7d8d56d5a5026d2870e471e2591f3361721c1043aae4d33e5fe88492dc034"
+  },
+  {
+   "path": "camera_sleeve.stl",
+   "size": 179884,
+   "sha256": "8a87105e1f466579465f266c0ceeb81961bd51dfa10ffe463b67a73e7deb1933"
+  },
+  {
+   "path": "coupler_front.stl",
+   "size": 230284,
+   "sha256": "cb741534c2a53dcd110591b151de9eef0c4d662e7615b6f35fea2b7a43eb8545"
+  },
+  {
+   "path": "mast_foot.stl",
+   "size": 560084,
+   "sha256": "1c94382221d96a78915d8015b18068429b0e275005387a12d09b14e2d1d9af74"
+  },
+  {
+   "path": "psu_bolts_L.stl",
+   "size": 452484,
+   "sha256": "28a57becb11f75d0f32fb6cbf726d873db32f2863478cfc323cc07d2eed5c577"
+  },
+  {
+   "path": "psu_bolts_R.stl",
+   "size": 452484,
+   "sha256": "d3556f8d8ffe49ccf412541799ee1a5cb2769d11b5e4daa786d8f1acfa7fde52"
+  },
+  {
+   "path": "psu_case_L.stl",
+   "size": 315484,
+   "sha256": "8a44ff0eb85f8c0384c14c197b45faa6c234c6dd3f7a6993892fafc18792f5e6"
+  },
+  {
+   "path": "psu_case_R.stl",
+   "size": 315484,
+   "sha256": "4253107d1177692966d3460ec4f7f955088a2314800925e1ff5d7d5f0499ff2c"
+  },
+  {
+   "path": "psu_gland_L.stl",
+   "size": 103284,
+   "sha256": "14294a64a9d0e7ccdf69fdc2f373de196b11ca27e18b6eaff0dfb101068d5c44"
+  },
+  {
+   "path": "psu_gland_R.stl",
+   "size": 103284,
+   "sha256": "8b27c372171e60555858a7032e871cdc34b219937fb7f2e674fdbbb73c68a06a"
+  },
+  {
+   "path": "psu_switch_L.stl",
+   "size": 684,
+   "sha256": "0132fdeda8586e3950c70bad92bd63e59c8339e1aedc444547f1bb1319e45853"
+  },
+  {
+   "path": "psu_switch_R.stl",
+   "size": 684,
+   "sha256": "9f8c0c87c2f4e1b5238e55297594949c929bff07fa4700bf3fcb85d3656c5a7a"
+  },
+  {
+   "path": "psu_terminals_L.stl",
+   "size": 234684,
+   "sha256": "0f452e39b13f28d9518772d10e5539c3f5a104df2a9b172f5349f0859d985af3"
+  },
+  {
+   "path": "psu_terminals_R.stl",
+   "size": 234684,
+   "sha256": "e3c308455a5489cde2696582ed8c7c121397dc8788ac3ba47f2b22508a24acd6"
+  },
+  {
+   "path": "psu_tie_L.stl",
+   "size": 77084,
+   "sha256": "fdf4bcef25562520b5bc900a94dee5cbf1ca7cdd9d05c91d74e1b8dcb807d575"
+  },
+  {
+   "path": "psu_tie_R.stl",
+   "size": 77084,
+   "sha256": "ee800524fc2a4523dd3b3c71fbe716eb688ae80284f6c9b4d92573b21d32f1b7"
+  },
+  {
+   "path": "stop_back_left.stl",
+   "size": 106084,
+   "sha256": "fc87373f9ad05218f16329e0f969b8b4ad0b4c2a63ee43a7ff2682745410bf28"
+  },
+  {
+   "path": "stop_back_right.stl",
+   "size": 106084,
+   "sha256": "dcc5cd3f7b339a6e530a38740c9f633bc5da44e829c4b80f24d6f1c15837fc74"
+  },
+  {
+   "path": "stop_front_left.stl",
+   "size": 102684,
+   "sha256": "2ff12542e9732bfc9160c22922c65e11a685cce115433256ba4816a7c3093415"
+  },
+  {
+   "path": "stop_front_right.stl",
+   "size": 102684,
+   "sha256": "4eb49e1e6b21048b3cc8fbad98852e6cc5adcaabd680b4b8f054d161bf1a9408"
+  },
+  {
+   "path": "sys_arm_L.stl",
+   "size": 29084,
+   "sha256": "ae92f178e80d35457e967280b2f15bc8d9edee33ce729ae1aca47ef5f1f380e0"
+  },
+  {
+   "path": "sys_arm_R.stl",
+   "size": 38084,
+   "sha256": "78949cfcbb6ed000ec5d600be2597b1a115781e19003f2cd26fc2c216eef31b2"
+  },
+  {
+   "path": "sys_board_tray_L.stl",
+   "size": 159284,
+   "sha256": "c1557b345b7d32fa4e68443bed6802eebe5e98229e319c559181dd3b38466fe1"
+  },
+  {
+   "path": "sys_board_tray_R.stl",
+   "size": 159284,
+   "sha256": "9189f4160052d7ac961d3a38c5d0d9d6a044b5dbce9fcb5d2dcb265e63a0db15"
+  },
+  {
+   "path": "sys_can_L.stl",
+   "size": 20084,
+   "sha256": "83ec0a0d1e806fc0fd03afc0e6d0d967c226c5a11b10608962467b90bdd8007e"
+  },
+  {
+   "path": "sys_can_R.stl",
+   "size": 56084,
+   "sha256": "7c91fb5492f95e8877bf323145f67b585d8be59c6028d037922681a986229590"
+  },
+  {
+   "path": "sys_clamps.stl",
+   "size": 654484,
+   "sha256": "243e191f0d155fc70690c80cff9b3152210f2395e3b820a9d0128e5506999bb7"
+  },
+  {
+   "path": "sys_cord_L.stl",
+   "size": 65084,
+   "sha256": "591c872d994de1984ddea27cea48153d19021e76e5a11086c7951baabbc763ed"
+  },
+  {
+   "path": "sys_cord_R.stl",
+   "size": 65084,
+   "sha256": "f86f83338a00487e8d0354cd3aafb5ac72d500f9a7f250505ae8b610268e4f4f"
+  },
+  {
+   "path": "sys_earth_L.stl",
+   "size": 20084,
+   "sha256": "72b6dc0cf36adb534c0128463d6a661231c970860066dc7b771466f0a6c65fc2"
+  },
+  {
+   "path": "sys_earth_R.stl",
+   "size": 20084,
+   "sha256": "d36110aab4c7be01acd2583ffd025ab14deb867e73aeb5c684beabdd04f2dbcc"
+  },
+  {
+   "path": "sys_estop_button.stl",
+   "size": 50284,
+   "sha256": "e3961dc824a209324d384063e187348dbbce91f5f35a42be987bc3103b628bbb"
+  },
+  {
+   "path": "sys_estop_case.stl",
+   "size": 28684,
+   "sha256": "86c2b40e8a2775d7e2cc91705037132d00a2a7dab9422e88daaef7726eab1814"
+  },
+  {
+   "path": "sys_estop_clamps.stl",
+   "size": 1284,
+   "sha256": "89b018058e02a4378c957c189c18869094ea74d9a95bb509b7143d29f4ea94c9"
+  },
+  {
+   "path": "sys_estop_resistor.stl",
+   "size": 11884,
+   "sha256": "91af214ed89dd4b4f64038df646c67daea9054b861266753c5214f0356daa5e5"
+  },
+  {
+   "path": "sys_estop_xt30.stl",
+   "size": 684,
+   "sha256": "c377bce4fef1075593049216c60c33d60d32eebb2e5b34cfe3111073934efb24"
+  },
+  {
+   "path": "sys_frame.stl",
+   "size": 4884,
+   "sha256": "e0b6cc08bedcdf97cc7fdadded75392e2eee1ecef7ce9e2a3c0270b5d3b338d1"
+  },
+  {
+   "path": "sys_fuses.stl",
+   "size": 1284,
+   "sha256": "d2fd645219e4837369458d0863aea50749365a70e29acee00b7c42076ada67d1"
+  },
+  {
+   "path": "sys_hot_L.stl",
+   "size": 20084,
+   "sha256": "e5ec03a4f041ed956b2cff08bb505344f6369f648b72466193a88da6ed6c4bb4"
+  },
+  {
+   "path": "sys_hot_R.stl",
+   "size": 20084,
+   "sha256": "8802e13027f3568ec54f28ebc6ef4cba472d9a87f4d7d330a26be3544c4e02c2"
+  },
+  {
+   "path": "sys_hub.stl",
+   "size": 26284,
+   "sha256": "2180050ac7df770a6e197a699a864813b70c2f1224d6ebfe8e911b77e0ef6791"
+  },
+  {
+   "path": "sys_hub_power.stl",
+   "size": 20084,
+   "sha256": "baa6947b2e06edbdbea86732fd836a69d252162f9b76641b0dfef246daa9ee0b"
+  },
+  {
+   "path": "sys_lamp.stl",
+   "size": 27484,
+   "sha256": "bdd991c3c48dc53041e2880159a97e4af0ef4e53556e6935e11c87cf0aaaae6a"
+  },
+  {
+   "path": "sys_lamp_neck.stl",
+   "size": 20084,
+   "sha256": "eefbe3b61845d1b3ff193bacced5a8874c41e4a4d6b2401da3231bb796763a2c"
+  },
+  {
+   "path": "sys_laptop.stl",
+   "size": 1484,
+   "sha256": "aa50ede25fda3286fb02f913c31d200acb632f801555bfe57879a0526a888165"
+  },
+  {
+   "path": "sys_mains_in.stl",
+   "size": 20084,
+   "sha256": "f387960842c10584c3a743145b530eca4f52321b409c7d426e9c034bfe98397f"
+  },
+  {
+   "path": "sys_neg_L.stl",
+   "size": 74084,
+   "sha256": "5331dc7b717520e1a32d5616f14d7342f2ae3128380ef18647372452b920259a"
+  },
+  {
+   "path": "sys_neg_R.stl",
+   "size": 83084,
+   "sha256": "ba3b6a8b2f8725e409b3ea3f5e2eb67572a941e502ceea89bdc3ed84adca71f6"
+  },
+  {
+   "path": "sys_neutral_L.stl",
+   "size": 20084,
+   "sha256": "3260d63a62cfb0a4fa48025cb9653265a39446b09eaff8dd298bbf55b7c4973e"
+  },
+  {
+   "path": "sys_neutral_R.stl",
+   "size": 20084,
+   "sha256": "8040006b2aec7d0a4cc6cb12c95a2d4d76609dc1f1a058ab33773b0060edb461"
+  },
+  {
+   "path": "sys_plugs.stl",
+   "size": 1884,
+   "sha256": "1cab6de2648fbf9e7b8b21a92c360097584273ed7ca6d13a3801dae240681631"
+  },
+  {
+   "path": "sys_pos_L1.stl",
+   "size": 56084,
+   "sha256": "d87ceec59cc14fad33b0c7e9b2682b54604a659b28fce2509352db973b567f3d"
+  },
+  {
+   "path": "sys_pos_L2.stl",
+   "size": 38084,
+   "sha256": "5f9a4833572f5e92d67e82906bc7dd643af1ef4a39fb1390f27370e92ff94fcc"
+  },
+  {
+   "path": "sys_pos_R1.stl",
+   "size": 47084,
+   "sha256": "44de5a7a87ca37f5b8540ed7893e9fdb1a6ad73907667f33658b641c8ad4f567"
+  },
+  {
+   "path": "sys_pos_R2.stl",
+   "size": 38084,
+   "sha256": "3b4a1dadd17e5aa0b24c932a5df7a03d82a1843d6f8d3efb980f5d48c6650a66"
+  },
+  {
+   "path": "sys_resistor_lead_0.stl",
+   "size": 20084,
+   "sha256": "b366c6adf4f70103908c967c5ed51808f2540702a3c30c40d85b0069477aa37f"
+  },
+  {
+   "path": "sys_resistor_lead_1.stl",
+   "size": 20084,
+   "sha256": "cc602bcf94c8610eb3dd5344ed4f5f0fb24c4cfb2d1bc35b50abc2207e786c4e"
+  },
+  {
+   "path": "sys_screws.stl",
+   "size": 452484,
+   "sha256": "fcbe8584e61ef38790d1a3ab3125786fd737dcd4da7d1cc1aa1ea5a312bfd1d3"
+  },
+  {
+   "path": "sys_split_board.stl",
+   "size": 2484,
+   "sha256": "97c504dca66457db11da67c9ca65777a87210379293c0a01f24f6d2e2bf3e130"
+  },
+  {
+   "path": "sys_split_xt30.stl",
+   "size": 684,
+   "sha256": "232e3e6f6a29da85b071beaeac81ec5def8771a0c8a05dc667301ed6f8607e27"
+  },
+  {
+   "path": "sys_stand.stl",
+   "size": 684,
+   "sha256": "e7b30a491464d33cb9af70d2ea0edb42e023e4b684bcd280ae9c8cca7606e661"
+  },
+  {
+   "path": "sys_stop_box.stl",
+   "size": 26284,
+   "sha256": "9dd9032c6576aeccf5f261abdd9c9a00c315b61009d4ca76b30aa447de5a600a"
+  },
+  {
+   "path": "sys_stop_button.stl",
+   "size": 50284,
+   "sha256": "5989773c9c4e2a8f0aef0bb77236a96b512d65eef07d1b679fa7acdb708c5e9d"
+  },
+  {
+   "path": "sys_stop_lead.stl",
+   "size": 38084,
+   "sha256": "b1665c4e0585a15b88e452b40553fa1ab98c0f2272a242e1fff8cb3d1ae6024f"
+  },
+  {
+   "path": "sys_strip.stl",
+   "size": 26284,
+   "sha256": "c1a192d80015f0d92794fed4084908a7fc11c6ee378ba2cee3113ef4af8c9945"
+  },
+  {
+   "path": "sys_strip_cord.stl",
+   "size": 29084,
+   "sha256": "31c1d09ffa5e8e44c0758fac73196f934d9473f7f8dc37bdc8590a71ebcaafdd"
+  },
+  {
+   "path": "sys_strip_switch.stl",
+   "size": 684,
+   "sha256": "e08af279ab89c76e38024891f2d563bd630a36645aaca1c8f27461817c59da9d"
+  },
+  {
+   "path": "sys_table.stl",
+   "size": 684,
+   "sha256": "51b2754f995dc5a945ef40f1a279dbe1e4934111ca3239aae0c90a0307451b14"
+  },
+  {
+   "path": "sys_usb_can.stl",
+   "size": 1284,
+   "sha256": "9c8bccd33dc255d7ebc1521acc0155bccf44179f7208ae1fdff6d073fadbb5fc"
+  },
+  {
+   "path": "sys_usb_can_L.stl",
+   "size": 74084,
+   "sha256": "49cba7b9570ecbb6e992ea53626715a98c18b7fafd32a2da7a38cea7fd660c6c"
+  },
+  {
+   "path": "sys_usb_can_R.stl",
+   "size": 110084,
+   "sha256": "786494b2b83f79e24d7e1ed3a49c6d7a07fd0892f1cc0a8e3298da38e6fb99c2"
+  },
+  {
+   "path": "sys_usb_laptop.stl",
+   "size": 11084,
+   "sha256": "24dcb4b3648d895c0cb252322159591ba953b6ab30a2a5ec220568e5f18bd47c"
+  },
+  {
+   "path": "sys_usb_overhead.stl",
+   "size": 128084,
+   "sha256": "dbf151ec24365a1db7defd43d823e56cd897ebb9a27e59bc80ba284e7f06535d"
+  },
+  {
+   "path": "sys_usb_wrist_L.stl",
+   "size": 56084,
+   "sha256": "165c5f03d3d56a23f21de02554727eb1340558f2bf8f97fadc24fee9be492bfa"
+  },
+  {
+   "path": "sys_usb_wrist_R.stl",
+   "size": 110084,
+   "sha256": "7340f4632ab60a8eff959ec4f981a0331e118e62c9fe0a5b7cadef8c90b589c5"
+  },
+  {
+   "path": "sys_wago.stl",
+   "size": 2484,
+   "sha256": "cedf3fe7a172fba709eb1f8676fd97af1bc5b9e6f199cd716a280ef0165d9dcb"
+  },
+  {
+   "path": "sys_xt_neg_L.stl",
+   "size": 20084,
+   "sha256": "5b3c05a34afe5ac5f72e712572eb7ef8c9abc114d79565a8ad3314c1baa4536e"
+  },
+  {
+   "path": "sys_xt_neg_R.stl",
+   "size": 20084,
+   "sha256": "f53553e17ceb39bb5d332b1ca96d356316e7ccc66c0bfd3fa34c1e30d5cf95b8"
+  },
+  {
+   "path": "sys_xt_pos_L.stl",
+   "size": 20084,
+   "sha256": "43ca0279f0d25fba96c5733eeea8df721e4d41773a5504e950f0d21cda50719c"
+  },
+  {
+   "path": "sys_xt_pos_R.stl",
+   "size": 29084,
+   "sha256": "1ae9c4c4ec82589d3569c8ac9232e7f3d2202f58e5ac7b9c125b81fcfe08d6ad"
+  },
+  {
+   "path": "wristL_board.stl",
+   "size": 65484,
+   "sha256": "abda647a999ac0306eb8c3420805115b72d438dad70a3d43afbecf870c0da563"
+  },
+  {
+   "path": "wristL_cable.stl",
+   "size": 173284,
+   "sha256": "49ea2458c7a7b073c0f28683fb4870fde530f0b5b388d500b89e3a6352cee019"
+  },
+  {
+   "path": "wristL_lens.stl",
+   "size": 52984,
+   "sha256": "326b37ea2f675aead1d1cec9691e7da78700d1b5038026a15c14b1bb711fc8b5"
+  },
+  {
+   "path": "wristL_screws.stl",
+   "size": 148884,
+   "sha256": "62ed9798102b6d9d8e7f9036eec4d1911191540853704f338636b4e0e5b47a99"
+  },
+  {
+   "path": "wristR_board.stl",
+   "size": 65484,
+   "sha256": "45afaff65ea5dacdeeacff4bf89c2c72e5c6f9354400494f4f9dc932fc933106"
+  },
+  {
+   "path": "wristR_cable.stl",
+   "size": 173284,
+   "sha256": "09d35b52e52e08ebabdfda354a8b80618361b5cf077b8af04791290dda3a31e5"
+  },
+  {
+   "path": "wristR_lens.stl",
+   "size": 52984,
+   "sha256": "34954f05c02db75721f9daf8af67d105801ee080a3fc57c5fc77e4cc913fce2e"
+  },
+  {
+   "path": "wristR_screws.stl",
+   "size": 148884,
+   "sha256": "fc8e7821044f8609c7d70138a6ed4ec33a3a27ee1178bd3d9e930dfa0ccf507a"
+  },
+  {
+   "path": "system.json",
+   "size": 9325,
+   "sha256": "4cb89ef63473892951a732b7b3a3adc2ec7968a02f580cb6427c8b30004be869"
+  }
+ ],
+ "seeed_derived": [
+  {
+   "path": "plate.stl",
+   "size": 734684,
+   "sha256": "a25f3bd823841f29f33b23e788a42f072bcf02276812cfeb61edeee7867afb33"
+  },
+  {
+   "path": "psu_front_L.stl",
+   "size": 770584,
+   "sha256": "25aae3234a9d303b560e6424ce7bca4396d10bb6719b976f492c6eb9afa01f8f"
+  },
+  {
+   "path": "psu_front_R.stl",
+   "size": 770584,
+   "sha256": "6514d96a8c4be9b3269b9f8de0529457128dda10bb7104f25225c0dcdc8ff9c3"
+  },
+  {
+   "path": "psu_rear_L.stl",
+   "size": 197684,
+   "sha256": "3d4e1c820e40d228c0d24a77abf54a054e554cb37bd8555838dd3d3c67e3162f"
+  },
+  {
+   "path": "psu_rear_R.stl",
+   "size": 197684,
+   "sha256": "965eee1f9fcc0c69295e43b1e68295cb80c070825729f3f79f44f226bdb97132"
+  },
+  {
+   "path": "psu_slider_L.stl",
+   "size": 1523684,
+   "sha256": "5b9da4ae2e2a887169a05136024b8526fbed55623aa77c39068c09045a3720a6"
+  },
+  {
+   "path": "psu_slider_R.stl",
+   "size": 1523684,
+   "sha256": "28c2d563d7a9788f442aaca8d0c204222326cfe74d8fad5b3da974e84cab02ea"
+  },
+  {
+   "path": "wristL_mount.stl",
+   "size": 396784,
+   "sha256": "8ea954c64b1eee77526e487c30824afee120f8b9a9cc79d6ecaa0ebe79188fcc"
+  },
+  {
+   "path": "wristR_mount.stl",
+   "size": 396784,
+   "sha256": "ea524d6907c65e3e136cf12e94ab8a7ba7e1af88ef14e4e50bbe5ecfa88bce14"
+  }
+ ]
+}

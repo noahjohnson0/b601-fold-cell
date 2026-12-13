@@ -1,0 +1,298 @@
+{
+ "repo": "Seeed-Projects/reBot-DevArm",
+ "rev": "afdbca95a088a2510375db7808abb2e0a36ac44b",
+ "subdir": "Rebot_Arm_description/DM",
+ "licence": "CERN-OHL-W-2.0",
+ "files": [
+  {
+   "path": "README.md",
+   "size": 2171,
+   "sha256": "8653662b3d633d9ab9163715c4fe74a416196fa5d44fd6927be29a64869f8d82"
+  },
+  {
+   "path": "README_zh.md",
+   "size": 1894,
+   "sha256": "ac3aff04b4b2389041beb14de835238a8db96cbde5e7f9075066f4044324265c"
+  },
+  {
+   "path": "meshes/collision/base_link.STL",
+   "size": 4079784,
+   "sha256": "14d98e291f5eb20ce50886fcbc99427606a46ea5cc60fe3e89326e7c45b3d73f"
+  },
+  {
+   "path": "meshes/collision/gripper_base.stl",
+   "size": 592384,
+   "sha256": "5e7b0473acaf31fc5c511a3591311e6561ad6066af8e135e21e18c096e1e7da5"
+  },
+  {
+   "path": "meshes/collision/left_finger.stl",
+   "size": 238584,
+   "sha256": "cf8a3acbbfbcaf15e3de0663e80956a1601d3595ea451107174620e8bfcbeb5c"
+  },
+  {
+   "path": "meshes/collision/link1.STL",
+   "size": 337184,
+   "sha256": "33fc9ebe2654cc27d47edd97fb90b13d2611ed2eba734332b9110d93c24cc25d"
+  },
+  {
+   "path": "meshes/collision/link2.STL",
+   "size": 5091884,
+   "sha256": "3dc33c484f02966f43c37b38d848669d31018140a56e3ac5c9366add36cc3fa0"
+  },
+  {
+   "path": "meshes/collision/link3.STL",
+   "size": 3855084,
+   "sha256": "783383016dbe0a258bd94e7fffb66c7056c9aa9dd42b61e5abb24cb228a99035"
+  },
+  {
+   "path": "meshes/collision/link4.STL",
+   "size": 2859284,
+   "sha256": "95364d6a7008b62fe173f447219c2ce2cd2e6f0882997374cb1d8f60652c5848"
+  },
+  {
+   "path": "meshes/collision/link5.STL",
+   "size": 2259184,
+   "sha256": "19ea62cabf41394d4de0ce4437298484227f37fe5e0f99c20cea2d260ede45e8"
+  },
+  {
+   "path": "meshes/collision/link6.STL",
+   "size": 1994484,
+   "sha256": "6315a8ae1c03a2806f9e3ade2ca7e8740f34dfe05898fc02b620b0a2e459546a"
+  },
+  {
+   "path": "meshes/collision/right_finger.stl",
+   "size": 238584,
+   "sha256": "e4b5ebef66e0b2b3e5d6e0ab59342716cca585db94c5bd4fc95b79f21c6657ef"
+  },
+  {
+   "path": "meshes/mujoco_collision/left_finger_front.stl",
+   "size": 6684,
+   "sha256": "936693f1bb04d9804eaf3acb372decd441114a9fd86bd0d9ee4b7809b45388fc"
+  },
+  {
+   "path": "meshes/mujoco_collision/left_finger_mid.stl",
+   "size": 1984,
+   "sha256": "b6edbec6b4bdbee3b5f828b22782fb7cff9f7db97d1af1c2e1c48da246d7fb1c"
+  },
+  {
+   "path": "meshes/mujoco_collision/left_finger_rear.stl",
+   "size": 3084,
+   "sha256": "06bdb9aafaf8b2d0f852627e4de35400cf4e6333a9f5221b294d03cb4831f069"
+  },
+  {
+   "path": "meshes/mujoco_collision/right_finger_front.stl",
+   "size": 6784,
+   "sha256": "07a6f2151d34578f11d52a9ff62f0ac73187059a57a5a444608bd4b59d71de2c"
+  },
+  {
+   "path": "meshes/mujoco_collision/right_finger_mid.stl",
+   "size": 3184,
+   "sha256": "75850c41f902f73424e18ce21c1bf3a07597f4b5a5bfbb7bb8be40874fe78ff2"
+  },
+  {
+   "path": "meshes/mujoco_collision/right_finger_rear.stl",
+   "size": 3984,
+   "sha256": "69a9bd9e6e9f22b12c71e79522174b8f7bac408ba8610a27f167801727d99065"
+  },
+  {
+   "path": "meshes/shared/colored_left_finger_carriage_grey.stl",
+   "size": 20084,
+   "sha256": "f650b231f1d366e0413db8bd4f6e9925442fb576841914aad57dde5a9bae5c46"
+  },
+  {
+   "path": "meshes/shared/colored_left_finger_travel_stop_yellow.stl",
+   "size": 54084,
+   "sha256": "2fdf7c97d0388fe3c8a5fe2408a1d97201243be729cb1f7a3b56c3916c92da53"
+  },
+  {
+   "path": "meshes/shared/colored_right_finger_carriage_grey.stl",
+   "size": 20084,
+   "sha256": "efa43d88c9bed0a66ac84a9cf26ac1c5326178dc93b4a01e0e1dbfa5b4430d22"
+  },
+  {
+   "path": "meshes/shared/colored_right_finger_travel_stop_yellow.stl",
+   "size": 54084,
+   "sha256": "1d28609e4761077beac32d127aaefa23ffb1a615de766ce0b71256344f735e0b"
+  },
+  {
+   "path": "meshes/visual/colored_base_link_hardware_black.stl",
+   "size": 1698884,
+   "sha256": "12deea0cd6f358ba23c53d27ff63e6ed4c5dfdc4014dd4dbef0e04966e0ec184"
+  },
+  {
+   "path": "meshes/visual/colored_base_link_matte_black.stl",
+   "size": 1993184,
+   "sha256": "a692eb4c625b6fa5be2f7d7831c8fb358aa4c7aa1cefa2ff1c133e22779cb33e"
+  },
+  {
+   "path": "meshes/visual/colored_base_link_silver_trim.stl",
+   "size": 387884,
+   "sha256": "da6fefa2ff02dd661b74a5454e7b090d91a3059249790af7241c4364edaf7283"
+  },
+  {
+   "path": "meshes/visual/colored_gripper_base_hardware_black.stl",
+   "size": 124284,
+   "sha256": "9e89b784b7db552d5fea7c5f57a8317f4d23ace19e594bb59e18ada37471569e"
+  },
+  {
+   "path": "meshes/visual/colored_gripper_base_metal.stl",
+   "size": 131484,
+   "sha256": "ac9032a968febcca070696e3f75f10d98727eb74548f1e502428a9b89ffdb187"
+  },
+  {
+   "path": "meshes/visual/colored_gripper_base_seeed_yellow.stl",
+   "size": 336784,
+   "sha256": "5632650c7506d5ea9699fd7fee674c937ec764f98ce2123d80a5094d94c2e6f1"
+  },
+  {
+   "path": "meshes/visual/colored_left_finger_finger_black.stl",
+   "size": 57184,
+   "sha256": "5473c38c7de9d4c8297e0a5134c14cfc8f9d6376b5d8257931ba4ae1b1e3dcda"
+  },
+  {
+   "path": "meshes/visual/colored_left_finger_rack_metal.stl",
+   "size": 107484,
+   "sha256": "938e863507227a7dd96bd4bb2196a7b3361b2718c44cd39bc2ffc39482ab5455"
+  },
+  {
+   "path": "meshes/visual/colored_link1_anodized_grey.stl",
+   "size": 123184,
+   "sha256": "8ba2520c9321fc5532f4ce52b2cf39a8f42f5f6eaef86524b313ea2a3942e5fa"
+  },
+  {
+   "path": "meshes/visual/colored_link1_hardware_black.stl",
+   "size": 17884,
+   "sha256": "4825fcb6b569439a9dc6cce09547cb143316597a7fe0f63bd727e7bb42390ea9"
+  },
+  {
+   "path": "meshes/visual/colored_link1_matte_black.stl",
+   "size": 196284,
+   "sha256": "e4f57546af71031f144fc67b59c4c64a93764ac25f6ed079fc5c2c4ee54fd768"
+  },
+  {
+   "path": "meshes/visual/colored_link2_anodized_grey.stl",
+   "size": 477684,
+   "sha256": "a0ceb3fddf2f65db57f7e2518febc124d6847d8ce199ae4073e9902432628c94"
+  },
+  {
+   "path": "meshes/visual/colored_link2_hardware_black.stl",
+   "size": 731984,
+   "sha256": "f50c02f1568b636edffd1a5eb5aab1abe4add9f3731c51c1f061525a43daacf2"
+  },
+  {
+   "path": "meshes/visual/colored_link2_matte_black.stl",
+   "size": 3785384,
+   "sha256": "f12463e6f38763bd96b3907d58bdbab4a93e297de72e891c28df02d701af984b"
+  },
+  {
+   "path": "meshes/visual/colored_link2_seeed_yellow.stl",
+   "size": 97084,
+   "sha256": "56a5cd3550a46626f528a67de323e4835757140ed3d784bb5455a7db6442be39"
+  },
+  {
+   "path": "meshes/visual/colored_link3_anodized_grey.stl",
+   "size": 608584,
+   "sha256": "b8687a7fdd6aef7d764a7364ae42d7637dc4f6c38e0a258e9d8b23c453f567bd"
+  },
+  {
+   "path": "meshes/visual/colored_link3_hardware_black.stl",
+   "size": 990684,
+   "sha256": "e983eb537d06b7427e4391a7cbe343d8e03667033f32d2b20a98ab9ff55540ee"
+  },
+  {
+   "path": "meshes/visual/colored_link3_matte_black.stl",
+   "size": 1997834,
+   "sha256": "7dd5ecba918916ca4f7322731ea69a7b5012fa9a18ebd3d6017e6950610035e1"
+  },
+  {
+   "path": "meshes/visual/colored_link3_seeed_yellow.stl",
+   "size": 258234,
+   "sha256": "39ab75600959b4ef82a10ff9e9e1c6fdd74a51ed5fb5ee192df5b8da69d2ae36"
+  },
+  {
+   "path": "meshes/visual/colored_link4_anodized_grey.stl",
+   "size": 294084,
+   "sha256": "4ce8aff6c90e347c3bdf72506a681777e70b061d2df62fb9441bf350743093db"
+  },
+  {
+   "path": "meshes/visual/colored_link4_hardware_black.stl",
+   "size": 605884,
+   "sha256": "9e26076a2565f53ccd9bd167947dabc7dd9c1186866094016d270b118a5c1234"
+  },
+  {
+   "path": "meshes/visual/colored_link4_matte_black.stl",
+   "size": 1891684,
+   "sha256": "faeffab64bf462b2c07a889a0fa70a5f326ab069e61f166f634f2729b45d4679"
+  },
+  {
+   "path": "meshes/visual/colored_link4_seeed_yellow.stl",
+   "size": 67884,
+   "sha256": "380299025b1e0ebb312b8f91155cc69120b6b16756b8dbb34172ac425f252640"
+  },
+  {
+   "path": "meshes/visual/colored_link5_anodized_grey.stl",
+   "size": 179984,
+   "sha256": "b1b4caeba17d30bb7999ccd54bfbaa8227d8a76a37cd0e6c66414455383fc24f"
+  },
+  {
+   "path": "meshes/visual/colored_link5_hardware_black.stl",
+   "size": 352484,
+   "sha256": "75adf40d6c770d6d391134aa6fd380c1e18ff91ddda99c6472465ba3d48b8717"
+  },
+  {
+   "path": "meshes/visual/colored_link5_matte_black.stl",
+   "size": 1726884,
+   "sha256": "c4555b72ccfb8cd0af6876e823bd8e2f19ba42e555289f6e851073988cb19cae"
+  },
+  {
+   "path": "meshes/visual/colored_link6_hardware_black.stl",
+   "size": 146384,
+   "sha256": "e4dedf8865e4cbf055701ccd3b3bf220b9d16b2fbc1cafabfb57fd9001aceb3d"
+  },
+  {
+   "path": "meshes/visual/colored_link6_matte_black.stl",
+   "size": 1848184,
+   "sha256": "4d122a7978946ba06d67f7dd03dbd81436a328b8856bcd60fa67fbf95dc1954d"
+  },
+  {
+   "path": "meshes/visual/colored_right_finger_finger_black.stl",
+   "size": 57184,
+   "sha256": "caf83c51fb2d98cba27414ba903297a76f0bdbc22513b3e97b3cff44ecb80693"
+  },
+  {
+   "path": "meshes/visual/colored_right_finger_rack_metal.stl",
+   "size": 107484,
+   "sha256": "0ae753bbf754c48ad918195c310735a397ae4d0d8250297af1ef3afe65d6d9f5"
+  },
+  {
+   "path": "mjcf/SOURCE_LICENSE.txt",
+   "size": 14392,
+   "sha256": "e258a9c6833bfd17fb90252df8c33e29d13fabc2768508248927824c17878db7"
+  },
+  {
+   "path": "mjcf/rebotarm_b601_colored.xml",
+   "size": 20012,
+   "sha256": "1ab5652c61ca7f7f7feed34be6d5afcbc91ad2f812c238fed00b6b3a9ddaf63d"
+  },
+  {
+   "path": "mjcf/rebotarm_b601_kinematic.xml",
+   "size": 6602,
+   "sha256": "9525fae8b7e79652d8119ef99e8d2ec653463b347536d09402a5a1780f729ea8"
+  },
+  {
+   "path": "mjcf/rebotarm_b601_stl.xml",
+   "size": 9301,
+   "sha256": "cb03448542611ff154655b97bd5bb4fcc24bcfd972fcfca9d642cd1c38c8a92f"
+  },
+  {
+   "path": "mjcf/simple_rebotarm.xml",
+   "size": 6174,
+   "sha256": "100bb2d1ccd6463aa44e12cb83879aa6a9be061095532f265d37c0a557ad8d7d"
+  },
+  {
+   "path": "urdf/ReBot_Arm_DM.urdf",
+   "size": 17320,
+   "sha256": "e88c94e6d5ab9bf3512bfa2b9fe157e683cc6bda0ec024e64fa3c3b674b190eb"
+  }
+ ]
+}

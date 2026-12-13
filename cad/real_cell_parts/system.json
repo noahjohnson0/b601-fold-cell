@@ -1,0 +1,665 @@
+{
+"parts": [
+{
+"file": "sys_table.stl",
+"group": "table",
+"color": 12159574,
+"roughness": 0.8
+},
+{
+"file": "sys_frame.stl",
+"group": "table",
+"color": 2369580
+},
+{
+"file": "sys_stand.stl",
+"group": "table",
+"color": 12041667,
+"roughness": 0.8
+},
+{
+"file": "sys_clamps.stl",
+"group": "table",
+"color": 3825562,
+"metalness": 0.4
+},
+{
+"file": "sys_board_tray_L.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "sys_board_tray_R.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "sys_screws.stl",
+"group": "screws",
+"color": 14263361,
+"metalness": 0.5
+},
+{
+"file": "sys_wago.stl",
+"group": "power",
+"color": 14711594
+},
+{
+"file": "sys_usb_can.stl",
+"group": "power",
+"color": 3111501
+},
+{
+"file": "sys_split_board.stl",
+"group": "power",
+"color": 1842980
+},
+{
+"file": "sys_split_xt30.stl",
+"group": "power",
+"color": 15249950
+},
+{
+"file": "sys_estop_case.stl",
+"group": "power",
+"color": 15330028
+},
+{
+"file": "sys_estop_button.stl",
+"group": "power",
+"color": 13903146
+},
+{
+"file": "sys_estop_xt30.stl",
+"group": "power",
+"color": 15249950
+},
+{
+"file": "sys_estop_resistor.stl",
+"group": "power",
+"color": 12041410,
+"metalness": 0.5
+},
+{
+"file": "sys_estop_clamps.stl",
+"group": "power",
+"color": 3840597
+},
+{
+"file": "sys_resistor_lead_1.stl",
+"group": "power",
+"color": 14606046
+},
+{
+"file": "sys_resistor_lead_0.stl",
+"group": "power",
+"color": 14606046
+},
+{
+"file": "sys_strip.stl",
+"group": "power",
+"color": 2237995
+},
+{
+"file": "sys_strip_switch.stl",
+"group": "power",
+"color": 12728878
+},
+{
+"file": "sys_plugs.stl",
+"group": "power",
+"color": 2830132
+},
+{
+"file": "sys_stop_box.stl",
+"group": "power",
+"color": 15254046
+},
+{
+"file": "sys_stop_button.stl",
+"group": "power",
+"color": 13903146
+},
+{
+"file": "sys_fuses.stl",
+"group": "power",
+"color": 2250664
+},
+{
+"file": "sys_hub.stl",
+"group": "computer",
+"color": 3159355
+},
+{
+"file": "sys_laptop.stl",
+"group": "computer",
+"color": 9278619,
+"metalness": 0.4
+},
+{
+"file": "sys_lamp.stl",
+"group": "computer",
+"color": 2895926
+},
+{
+"file": "sys_lamp_neck.stl",
+"group": "computer",
+"color": 2895926
+},
+{
+"file": "sys_hot_L.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_neutral_L.stl",
+"group": "cables",
+"color": 15132390
+},
+{
+"file": "sys_earth_L.stl",
+"group": "cables",
+"color": 3119690
+},
+{
+"file": "sys_hot_R.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_neutral_R.stl",
+"group": "cables",
+"color": 15132390
+},
+{
+"file": "sys_earth_R.stl",
+"group": "cables",
+"color": 3119690
+},
+{
+"file": "sys_cord_R.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_cord_L.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_pos_L1.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_pos_L2.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_neg_L.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_xt_pos_L.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_xt_neg_L.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_arm_L.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_can_L.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_pos_R1.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_pos_R2.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_neg_R.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_xt_pos_R.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_xt_neg_R.stl",
+"group": "cables",
+"color": 2764081
+},
+{
+"file": "sys_arm_R.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_can_R.stl",
+"group": "cables",
+"color": 13644077
+},
+{
+"file": "sys_usb_can_R.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_usb_wrist_R.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_usb_overhead.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_usb_wrist_L.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_usb_can_L.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_usb_laptop.stl",
+"group": "cables",
+"color": 5600163
+},
+{
+"file": "sys_hub_power.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_strip_cord.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_stop_lead.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "sys_mains_in.stl",
+"group": "cables",
+"color": 1447963
+},
+{
+"file": "psu_case_L.stl",
+"group": "power",
+"color": 11844030,
+"metalness": 0.5
+},
+{
+"file": "psu_case_R.stl",
+"group": "power",
+"color": 11844030,
+"metalness": 0.5
+},
+{
+"file": "psu_terminals_L.stl",
+"group": "power",
+"color": 1908772
+},
+{
+"file": "psu_terminals_R.stl",
+"group": "power",
+"color": 1908772
+},
+{
+"file": "psu_switch_L.stl",
+"group": "power",
+"color": 13121325
+},
+{
+"file": "psu_switch_R.stl",
+"group": "power",
+"color": 13121325
+},
+{
+"file": "psu_front_L.stl",
+"group": "power",
+"color": 14256683
+},
+{
+"file": "psu_front_R.stl",
+"group": "power",
+"color": 14256683
+},
+{
+"file": "psu_slider_L.stl",
+"group": "power",
+"color": 11890460
+},
+{
+"file": "psu_slider_R.stl",
+"group": "power",
+"color": 11890460
+},
+{
+"file": "psu_rear_L.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "psu_rear_R.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "psu_tie_L.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "psu_tie_R.stl",
+"group": "power",
+"color": 5217233
+},
+{
+"file": "psu_gland_L.stl",
+"group": "power",
+"color": 2764081
+},
+{
+"file": "psu_gland_R.stl",
+"group": "power",
+"color": 2764081
+},
+{
+"file": "psu_bolts_L.stl",
+"group": "screws",
+"color": 14263361,
+"metalness": 0.5
+},
+{
+"file": "psu_bolts_R.stl",
+"group": "screws",
+"color": 14263361,
+"metalness": 0.5
+}
+],
+"cables": [
+{
+"name": "resistor_lead_1",
+"kind": "fitted at the factory",
+"mm": 104,
+"have": null,
+"rad": 1.6
+},
+{
+"name": "resistor_lead_0",
+"kind": "fitted at the factory",
+"mm": 76,
+"have": null,
+"rad": 1.6
+},
+{
+"name": "lamp_neck",
+"kind": "",
+"mm": 171,
+"have": null,
+"rad": 6
+},
+{
+"name": "hot_L",
+"kind": "",
+"mm": 44,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "neutral_L",
+"kind": "",
+"mm": 44,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "earth_L",
+"kind": "",
+"mm": 47,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "hot_R",
+"kind": "",
+"mm": 44,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "neutral_R",
+"kind": "",
+"mm": 44,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "earth_R",
+"kind": "",
+"mm": 47,
+"have": null,
+"rad": 1.4
+},
+{
+"name": "cord_R",
+"kind": "16/3 cord, 6 ft",
+"mm": 998,
+"have": 1829,
+"rad": 4
+},
+{
+"name": "cord_L",
+"kind": "16/3 cord, 6 ft",
+"mm": 1142,
+"have": 1829,
+"rad": 4
+},
+{
+"name": "pos_L1",
+"kind": "fuse holder lead",
+"mm": 226,
+"have": null,
+"rad": 1.75
+},
+{
+"name": "pos_L2",
+"kind": "14 AWG red",
+"mm": 145,
+"have": 3048,
+"rad": 1.75
+},
+{
+"name": "neg_L",
+"kind": "14 AWG black",
+"mm": 409,
+"have": 3048,
+"rad": 1.75
+},
+{
+"name": "xt_pos_L",
+"kind": "XT30 lead",
+"mm": 50,
+"have": 100,
+"rad": 1.5
+},
+{
+"name": "xt_neg_L",
+"kind": "XT30 lead",
+"mm": 80,
+"have": 100,
+"rad": 1.5
+},
+{
+"name": "arm_L",
+"kind": "XT30 2+2, 350 mm",
+"mm": 103,
+"have": 350,
+"rad": 4
+},
+{
+"name": "can_L",
+"kind": "2-pin JST lead, in the kit",
+"mm": 11,
+"have": null,
+"rad": 1.2
+},
+{
+"name": "pos_R1",
+"kind": "fuse holder lead",
+"mm": 151,
+"have": null,
+"rad": 1.75
+},
+{
+"name": "pos_R2",
+"kind": "14 AWG red",
+"mm": 108,
+"have": 3048,
+"rad": 1.75
+},
+{
+"name": "neg_R",
+"kind": "14 AWG black",
+"mm": 281,
+"have": 3048,
+"rad": 1.75
+},
+{
+"name": "xt_pos_R",
+"kind": "XT30 lead",
+"mm": 71,
+"have": 100,
+"rad": 1.5
+},
+{
+"name": "xt_neg_R",
+"kind": "XT30 lead",
+"mm": 60,
+"have": 100,
+"rad": 1.5
+},
+{
+"name": "arm_R",
+"kind": "XT30 2+2, 350 mm",
+"mm": 193,
+"have": 350,
+"rad": 4
+},
+{
+"name": "can_R",
+"kind": "2-pin JST to bare end",
+"mm": 188,
+"have": null,
+"rad": 1.2
+},
+{
+"name": "usb_can_R",
+"kind": "USB-A to C, 6 ft",
+"mm": 1371,
+"have": 1800,
+"rad": 2.2
+},
+{
+"name": "usb_wrist_R",
+"kind": "USB extension, 6 ft",
+"mm": 1260,
+"have": 1829,
+"rad": 2.2
+},
+{
+"name": "usb_overhead",
+"kind": "C920x's own cable; needs the third extension",
+"mm": 1799,
+"have": 1500,
+"rad": 2.2
+},
+{
+"name": "usb_wrist_L",
+"kind": "USB extension, 6 ft",
+"mm": 620,
+"have": 1829,
+"rad": 2.2
+},
+{
+"name": "usb_can_L",
+"kind": "USB-A to C, 6 ft",
+"mm": 618,
+"have": 1800,
+"rad": 2.2
+},
+{
+"name": "usb_laptop",
+"kind": "hub's own cable, 1 m",
+"mm": 35,
+"have": 1000,
+"rad": 2.2
+},
+{
+"name": "hub_power",
+"kind": "to another outlet",
+"mm": 257,
+"have": null,
+"rad": 2
+},
+{
+"name": "strip_cord",
+"kind": "strip's own cord, 6 ft",
+"mm": 365,
+"have": 1829,
+"rad": 4
+},
+{
+"name": "stop_lead",
+"kind": "stop button lead, 3 ft",
+"mm": 335,
+"have": 914,
+"rad": 4
+},
+{
+"name": "mains_in",
+"kind": "14 AWG extension cord from the wall, not included",
+"mm": 425,
+"have": null,
+"rad": 4.5
+}
+],
+"sizes": {
+"table": "The table, 2026-12-12: 60 x 22 in, 1 in wood top on steel rails, 5 in thick with the board; rail section and leg places est",
+"clamps": "6 in opening, 2-3/4 in throat from the listing; frame est",
+"e-stop module": "est from photo: case 90 x 130 x 45, resistor 50 x 120 x 45",
+"separation board": "est from photo 42 x 28",
+"USB-CAN board": "48 x 18 (Damiao CANFD; the CAN version is 39 x 18)",
+"WAGO 221-412": "13.1 x 18.5 x 8.1",
+"fuse holder": "est 18 x 40 x 15",
+"hub": "TP-Link 165 x 65.5 x 17.5",
+"power strip": "274 x 47 x 31 (Staples/Graybar)",
+"stop button": "est 60 x 60 x 60",
+"lamp": "17 in bar from the listing, clamp, neck and weight est",
+"laptop": "14 in class 312 x 221, est"
+}
+}

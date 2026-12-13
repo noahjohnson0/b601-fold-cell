@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fold-cell teleop</title>
+<style>
+  body { font: 22px system-ui, sans-serif; background: #111; color: #eee; margin: 2em; }
+  button { font-size: 30px; padding: .6em 1.4em; border-radius: .4em; border: 0; }
+  #st { white-space: pre; margin-top: 1.2em; font: 20px ui-monospace, monospace; color: #9c9; }
+</style>
+</head>
+<body>
+<h1>fold-cell teleop</h1>
+<button id="go" disabled>Checking WebXR...</button>
+<div id="st"></div>
+<script>
+// Streams Quest controller poses and buttons to the Mac over a WebSocket on this page's own origin.
+// Passthrough (immersive-ar) when the browser offers it, else immersive-vr. Frames go out once per XR
+// frame and are dropped, not queued, when the socket backs up: the robot side only wants the latest.
+// Latency chain (foldcell/teleop/latency.py): each frame carries t0, the XRFrame time its poses were
+// sampled at, and t, the send time. The server sends {type: 'state', id} for arm-state packets a latency
+// sample waits on; this page answers with t6 (received) and t7 (the next animation frame's time).
+const st = document.getElementById('st'), go = document.getElementById('go');
+let ws = null, wsOk = false, sent = 0, dropped = 0, seq = 0, epoch = 0;
+let mode = null, session = null, ref = null, gl = null;
+const sources = { left: null, right: null };
+const states = [];  // {id, t6} received since the last animation frame
+
+function send(obj) { if (wsOk) ws.send(JSON.stringify(obj)); }
+
+function connect() {
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+  ws.onopen = () => { wsOk = true; };
+  ws.onclose = () => { wsOk = false; setTimeout(connect, 500); };
+  ws.onerror = () => {};
+  ws.onmessage = (e) => {
+    let m; try { m = JSON.parse(e.data); } catch { return; }
+    if (m.type === 'ping') send({ type: 'pong', s: m.s, t: performance.now() });
+    else if (m.type === 'state') states.push({ id: m.id, t6: performance.now() });
+    else if (m.type === 'haptic') {
+      const src = sources[m.hand];
+      const h = src && src.gamepad && src.gamepad.hapticActuators && src.gamepad.hapticActuators[0];
+      if (h && h.pulse) h.pulse(m.intensity, m.ms);
+    }
+  };
+}
+
+function poseOf(p) {
+  const t = p.transform, o = t.orientation, x = t.position;
+  return { p: [x.x, x.y, x.z], q: [o.x, o.y, o.z, o.w] };
+}
+
+function onFrame(time, frame) {
+  frame.session.requestAnimationFrame(onFrame);
+  const layer = frame.session.renderState.baseLayer;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, layer.framebuffer);
+  gl.clearColor(0, 0, 0, mode === 'immersive-ar' ? 0 : 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  // the first frame after a state packet arrived is the one that would show it
+  while (states.length) { const s = states.shift(); send({ type: 'shown', id: s.id, t6: s.t6, t7: time }); }
+
+  const msg = { type: 'frame', seq: seq++, ft: time, t0: time, epoch, hands: {} };
+  const vp = frame.getViewerPose(ref);
+  if (vp) msg.head = poseOf(vp);
+  sources.left = sources.right = null;
+  for (const src of frame.session.inputSources) {
+    const side = src.handedness;
+    if (!src.gamepad || !src.gripSpace || (side !== 'left' && side !== 'right')) continue;
+    sources[side] = src;
+    const pose = frame.getPose(src.gripSpace, ref);
+    const b = src.gamepad.buttons, a = src.gamepad.axes;
+    const h = {
+      tracked: !!pose && !pose.emulatedPosition,
+      trigger: b[0] ? b[0].value : 0,
+      squeeze: b[1] ? b[1].value : 0,
+      a: !!(b[4] && b[4].pressed),
+      b: !!(b[5] && b[5].pressed),
+      stick: [a[2] || 0, a[3] || 0],
+      stick_press: !!(b[3] && b[3].pressed),
+    };
+    if (pose) Object.assign(h, poseOf(pose));
+    msg.hands[side] = h;
+  }
+  if (wsOk && ws.bufferedAmount < 8192) {
+    msg.t = performance.now();
+    ws.send(JSON.stringify(msg));
+    sent++;
+  } else dropped++;
+}
+
+async function start() {
+  if (session) { session.end(); return; }
+  const canvas = document.createElement('canvas');
+  gl = canvas.getContext('webgl2', { xrCompatible: true, alpha: true });
+  session = await navigator.xr.requestSession(mode, { requiredFeatures: ['local-floor'] });
+  await gl.makeXRCompatible();
+  session.updateRenderState({ baseLayer: new XRWebGLLayer(session, gl) });
+  ref = await session.requestReferenceSpace('local-floor');
+  // Recentering moves the origin: tell the robot side so it re-clutches instead of jumping.
+  ref.addEventListener('reset', () => { epoch++; send({ type: 'reset', epoch }); });
+  session.addEventListener('end', () => { session = null; go.textContent = 'Start'; send({ type: 'end' }); });
+  go.textContent = 'Stop';
+  send({ type: 'start', mode });
+  session.requestAnimationFrame(onFrame);
+}
+
+async function detect() {
+  if (!navigator.xr) { go.textContent = 'No WebXR (needs https or localhost)'; return; }
+  for (const m of ['immersive-ar', 'immersive-vr']) {
+    if (await navigator.xr.isSessionSupported(m)) { mode = m; break; }
+  }
+  if (!mode) { go.textContent = 'No immersive session available'; return; }
+  go.textContent = 'Start';
+  go.disabled = false;
+  go.onclick = () => start().catch((e) => { st.textContent = 'XR failed: ' + e; session = null; });
+}
+
+setInterval(() => {
+  st.textContent = `socket   ${wsOk ? 'connected' : 'connecting...'}\nmode     ${mode || '-'}\n` +
+    `session  ${session ? 'running' : 'off'}\nsent     ${sent}\ndropped  ${dropped}`;
+}, 250);
+connect();
+detect();
+</script>
+</body>
+</html>

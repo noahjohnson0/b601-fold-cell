@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>loading</title><style>
+body{margin:0;overflow:hidden;background:#fff;font:600 17px/1.25 system-ui;color:#16191c}canvas{display:block}
+.l{position:absolute;background:#fff;border:1.5px solid #16191c;border-radius:5px;padding:3px 9px;white-space:pre;transform:translate(-50%,-50%)}
+svg{position:absolute;inset:0;pointer-events:none}</style><svg id="s" width="100%" height="100%"></svg>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+// One manual picture. shots.json (written by make_manual.py) says what is new (coloured), what is already there (pale), the camera and the labels.
+import * as T from 'three';import{STLLoader}from'three/addons/loaders/STLLoader.js';T.Object3D.DEFAULT_UP.set(0,0,1);
+const id=location.hash.slice(1),j=u=>fetch(u,{cache:'no-store'}).then(r=>r.json()),D=await j('shots.json'),Q=D.shots[id],W=innerWidth,H=innerHeight,IN=25.4;
+const S=new T.Scene();S.background=new T.Color(0xffffff);const cam=new T.PerspectiveCamera(Q.fov||30,W/H,5,9000),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;document.body.prepend(r.domElement);
+S.add(new T.HemisphereLight(0xffffff,0x9aa0a6,2.1));const tg=new T.Vector3(...Q.to);cam.up.set(...(Q.up||[0,0,1]));cam.position.set(...Q.from);cam.lookAt(tg);cam.updateMatrixWorld();
+const R=Q.light||900,sun=new T.DirectionalLight(0xffffff,2);sun.position.copy(tg).add(new T.Vector3(...(Q.sun||[-.3,.7,1.3])).multiplyScalar(R));sun.target.position.copy(tg);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-R,right:R,top:R,bottom:-R,near:10,far:R*4});sun.shadow.normalBias=1;S.add(sun,sun.target);
+const L=new STLLoader();const mat=(c,old,o={})=>new T.MeshStandardMaterial({color:old?0xdfe3e6:c,roughness:old?.95:.55,metalness:old?0:(o.metalness||.05),transparent:!!o.op,opacity:o.op||1,side:T.DoubleSide});
+const put=(g,m,p=[0,0,0],rot=[0,0,0])=>{const k=new T.Mesh(g,m);k.position.set(...p);k.rotation.set(...rot.map(a=>a*Math.PI/180));k.castShadow=k.receiveShadow=!m.transparent;S.add(k);return k};
+const cyl=(d,h,s=28)=>new T.CylinderGeometry(d/2,d/2,h,s).rotateX(Math.PI/2);
+const screw=(x,y,up,old)=>{const m=mat(0xd9962a,old,{metalness:.35});put(cyl(16,1.4),m,[x,y,13+up*.8]);put(cyl(9.5,6.4),m,[x,y,17+up]);put(cyl(6.3,19),m,[x,y,4.4+up]);put(cyl(5.5,.4,6),mat(0x3a2a10,old),[x,y,20.3+up]);if(up>5)dash([x,y,8+up-13],[x,y,14])};
+const dash=(a,b)=>{const g=new T.BufferGeometry().setFromPoints([new T.Vector3(...a),new T.Vector3(...b)]),l=new T.Line(g,new T.LineDashedMaterial({color:0x16191c,dashSize:5,gapSize:4}));l.computeLineDistances();S.add(l)};
+const SC={base:[254,-254].flatMap(b=>[-2,0,2].flatMap(x=>[-3,3].map(y=>[x*IN,b+y*IN]))),baseL:[-2,0,2].flatMap(x=>[-3,3].map(y=>[x*IN,254+y*IN])),foot:[[-3,2],[-3,3],[-3,-2],[-3,-3],[1,1],[1,3],[1,-1],[1,-3]].map(p=>p.map(v=>v*IN)),coupler:[1,3,-1,-3].map(y=>[19*IN,y*IN]),stops:[4,5,17,18].flatMap(x=>[-11,11].map(y=>[x*IN,y*IN]))};
+for(const[set,old]of[[Q.new||[],0],[Q.old||[],1]])for(let e of set){const o=typeof e=='string'?{n:e}:e,n=o.n,at=o.at||[0,0,0],d=D.parts[n]||{};
+ if(n=='boards'){const m=mat(0xc3c8cd,old,{metalness:.2});for(const s of[1,-1]){const gap=o.gap||0;put(new T.BoxGeometry(608.6,608.6,24.9),m,[203.2,s*(304.8+gap),-12.45]);const h=new T.InstancedMesh(cyl(6.35,.3,14),new T.MeshBasicMaterial({color:old?0xb4babf:0x3a4046}),529),M=new T.Matrix4();let k=0;for(let i=1;i<24;i++)for(let q=1;q<24;q++)h.setMatrixAt(k++,M.makeTranslation(-101.6+i*IN,s*(q*IN+gap),.15));S.add(h)}continue}
+ if(n=='panel'){put(new T.BoxGeometry(381,508,19),mat(0xc99a5e,old),[274.5+at[0],at[1],9.5+at[2]],o.rot);continue}
+ if(n=='towel'){put(new T.BoxGeometry(300,300,3),mat(0x6fa8c9,old),[274.5,0,20.7]);continue}
+ if(n.startsWith('screws:')){for(const[x,y]of SC[n.slice(7)])screw(x,y,o.up||0,old);continue}
+ if(n=='m4x75'){const m=mat(0x53606b,old,{metalness:.4});for(const x of[-32,32])for(const y of[-32,32]){put(cyl(4,75),m,[at[0]+x,at[1]+y,at[2]+37]);put(cyl(7,4),m,[at[0]+x,at[1]+y,at[2]-2])}continue}
+ if(n=='cyl'){put(cyl(o.d,o.h),mat(new T.Color(o.c),old,{metalness:.3}),at,o.rot);continue}
+ const file=o.part?'parts/'+n+'.stl':'../models/'+n+'.stl';const g=await L.loadAsync(file+'?v='+Date.now());if(o.grid){g.computeBoundingBox();const b=g.boundingBox;g.translate(-(b.min.x+b.max.x)/2,-(b.min.y+b.max.y)/2,-b.min.z)}put(g,mat(o.c?new T.Color(o.c):(d.color??0x8a949c),old,{metalness:d.metalness,op:o.op}),at,o.rot)}
+for(const[a,b]of Q.dash||[])dash(a,b);
+if(Q.floor!==undefined)put(new T.PlaneGeometry(6000,6000),new T.ShadowMaterial({opacity:.13}),[0,0,Q.floor]);r.render(S,cam);const svg=document.getElementById('s');for(const[t,p,dx,dy]of Q.labels||[]){const v=new T.Vector3(...p).project(cam),x=(v.x+1)/2*W,y=(1-v.y)/2*H,e=document.createElement('div');e.className='l';e.textContent=t;e.style.left=x+dx+'px';e.style.top=y+dy+'px';document.body.append(e);svg.innerHTML+=`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" stroke="#16191c" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="4" fill="#16191c"/>`}
+document.title='ready';
+</script>
