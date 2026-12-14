@@ -1,4 +1,4 @@
-# Cell spec: two reBot B601-DM arms folding a towel
+# Cell spec: two reBot B601-DM arms for towel folding
 
 The real cell's layout, as the MuJoCo scene uses it. Written 2026-12-12, before any hardware arrived: **nothing here has
 been measured on the real cell.** Labels: **V** = read from a vendor file or datasheet, **N** = the size of a part already on
@@ -112,15 +112,13 @@ Three cameras. Poses are in metres, in MuJoCo's convention (camera looks along i
 | MuJoCo `fovy` | 43.3 | 59.6 for the right height, 73.5 for the right width; a flat MuJoCo camera cannot match both |
 
 **Overhead.** The lens point is (44.9, 0, 848.9) mm. The picture covers, on the panel surface (z = 19), x -52 to 662 mm; its width is 1096 mm at the back
-and 1356 mm at the front. That includes the whole panel and both arm bases. Over 20 calculated fold poses it saw 78% of the towel on
-average and 52% at worst, but only 1% of the left and 9% of the right fingertip surface: the grippers hide their own tips. Those
-figures were computed without the wrist mounts. The mount slides along the pole, so height and tilt will change when the real picture
-is set up; make them parameters. Estimated shake is about 10 to 13 Hz.
+and 1356 mm at the front. That includes the whole panel and both arm bases. The mount slides along the pole, so height and tilt
+will change when the real picture is set up; make them parameters.
 
 **Wrist.** On Seeed's UVC32 mount with small changes, on the gripper tab facing away from the joint 5 motor. In the pose above the left
-lens is at (424.5, 243.8, 153.1) mm looking along (0, -0.566, -0.825), the right is its mirror image. Both fingertips were in frame in all 20
-fold poses, with at least 88% of the camera-facing tip surface visible. The study used a lens model where angle grows linearly with
-picture radius, 106 deg across 1920 px. For realistic pictures, render wider and warp with that model. Picture orientation (which way up) is
+lens is at (424.5, 243.8, 153.1) mm looking along (0, -0.566, -0.825), the right is its mirror image.
+`cad/parts/camera_study.py` computes what each camera sees over calculated fold poses, with a lens model where angle grows
+linearly with picture radius, 106 deg across 1920 px. For realistic pictures, render wider and warp with that model. Picture orientation (which way up) is
 unknown until the camera is mounted.
 
 - The mounts add collision shape: `viewer/models/wristL_*.stl` and `wristR_*.stl`, in world mm at the pose above. Apply the inverse of

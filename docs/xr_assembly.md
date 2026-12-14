@@ -17,7 +17,7 @@ should. Runs on the headset alone; the Mac only exports and pushes the file.
 
 Sources are read from `cad/parts/` (`$FOLDCELL_CAD_DIR` to override): the manual text and pictures are
 committed, the placed meshes are built by `scripts/setup/build_cad.py --all`. When the manual changes,
-`scripts/xr_assembly.py push` and the app reloads within 2 s.
+`scripts/xr_assembly.py push` and the app reloads within 2 s<!--spec-->.
 
 ## Use
 
@@ -25,7 +25,7 @@ committed, the placed meshes are built by `scripts/setup/build_cad.py --all`. Wh
 uv run python scripts/xr_assembly.py push    # export + adb push; no restart needed
 ```
 
-Turn it on from the options menu (left menu button > Assembly guide), or hold left X + Y for 1 s.
+Turn it on from the options menu (left menu button > Assembly guide), or hold left X + Y for 1 s<!--spec-->.
 
 | Control | Does |
 |---|---|
@@ -35,13 +35,13 @@ Turn it on from the options menu (left menu button > Assembly guide), or hold le
 | right stick click | insertion animation on/off |
 | right trigger, held while tilting the controller in a hole | touch-check, or a probe of the nearest board hole |
 | left X / left Y | manual picture on/off / pin the panel where it is |
-| right B held 1.5 s | register again |
+| right B held 1.5 s<!--spec--> | register again |
 
 Progress (step, registration, passed checks) is kept in `assembly_state.txt` beside the file.
 
 ## Registration
 
-1. Hold right B 1.5 s (or menu > Register to the table). The panel names hole A: a counted hole,
+1. Hold right B 1.5 s<!--spec--> (or menu > Register to the table). The panel names hole A: a counted hole,
    e.g. "left board, 3rd row from the front edge, 20th hole out from the seam". Holes A-D stay bare
    through every step (`REGISTRATION` in build_guide.py; the test checks 15 mm of clearance).
 2. Seat the right controller's handle end in that hole, hold the trigger and slowly tilt the
