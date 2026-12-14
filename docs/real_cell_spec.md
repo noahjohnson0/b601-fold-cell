@@ -56,8 +56,8 @@ For collision, the panel, boards, pole, mast foot and back stops matter most.
 - Seeed's `base_link` origin is the underside of the base plate, so it sits at z = 0. Seeed's base mesh already includes a 14 mm
   plate with the same 140 x 200 mm outline as ours; do not add ours on top. Only the bolt holes differ.
 - The plates can move outward in 25.4 mm steps. 508 mm is the plan: wider spacing makes the sideways fold run out of reach.
-- Computed reach, gripper straight down: 500 mm from the base axis at the surface, 450 mm at 80 mm above it. Arm reach 767 mm.
-- The joint limits let the arms hit the camera pole from about 70 deg of base turn off zero. The real cell needs a limit there; the
+- Computed reach, gripper straight down: 500 mm from the base axis at the surface, 450 mm at 80 mm above it (**C**, `cad/parts/check_reach.py`, 10 mm grid).
+- The joint limits let the arms hit the camera pole from about 70 deg of base turn off zero (**C**, clearance scripts in `cad/parts/`). The real cell needs a limit there; the
   value is not decided. Put the pole in the scene.
 
 ## 3. Arm and gripper
@@ -107,12 +107,12 @@ Three cameras. Poses are in metres, in MuJoCo's convention (camera looks along i
 | `xyaxes` | `0 -1 0  0.9659 0 0.2588` | `0 1 0  0.5658 0 -0.8246` |
 | Looks along | 75 deg below horizontal, forward | `0.8246 0 0.5658` in `end_link`: toward the fingertips |
 | Native resolution | 1920 x 1080 | 1920 x 1080 |
-| Field of view | 70.42 x 43.3 deg, Logitech's figure for the C920, not the C920x | 106 deg horizontal, 130 deg diagonal (**V** manual; the same manual also says 103); about 60 deg vertical (**E**) |
+| Field of view | 70.42 x 43.3 deg (**C** from Logitech's 78 deg diagonal for the C920, not the C920x) | 106 deg horizontal, 130 deg diagonal (**V** manual; the same manual also says 103); about 60 deg vertical (**E**) |
 | Pinhole intrinsics | fx = fy = 1360, centre (960, 540) (**C**, uncalibrated) | none; wide lens with strong distortion |
 | MuJoCo `fovy` | 43.3 | 59.6 for the right height, 73.5 for the right width; a flat MuJoCo camera cannot match both |
 
 **Overhead.** The lens point is (44.9, 0, 848.9) mm. The picture covers, on the panel surface (z = 19), x -52 to 662 mm; its width is 1096 mm at the back
-and 1356 mm at the front. That includes the whole panel and both arm bases. The mount slides along the pole, so height and tilt
+and 1356 mm at the front. That includes the whole panel and both arm base axes. The mount slides along the pole, so height and tilt
 will change when the real picture is set up; make them parameters.
 
 **Wrist.** On Seeed's UVC32 mount with small changes, on the gripper tab facing away from the joint 5 motor. In the pose above the left
@@ -123,7 +123,7 @@ unknown until the camera is mounted.
 
 - The mounts add collision shape: `viewer/models/wristL_*.stl` and `wristR_*.stl`, in world mm at the pose above. Apply the inverse of
   that `end_link` pose to get them in the gripper's frame.
-- Wrist roll should stay within +-90 deg, both cameras outward. At joint 6 = 0 the half fold's 180 deg pose touches the arm's own upper link.
+- Wrist roll should stay within +-90 deg, both cameras outward. At joint 6 = 0 the half fold's 180 deg pose touches the arm's own upper link (**C**, clearance scripts in `cad/parts/`).
 - Lighting: one LED bar, clamped to the pole above the overhead camera. Brightness, colour and weight unknown.
 
 ## 5. Folding surface
@@ -157,7 +157,7 @@ unknown until the camera is mounted.
 
 **Estimated or unverified**
 
-1. Both cameras' lens figures, until calibrated. The wrist lens position is estimated to a few mm from a sister board's 3D model.
+1. Both cameras' lens figures, until calibrated. The wrist lens position is estimated from a sister board's 3D model.
 2. Joint friction, damping, armature, gearbox play, controller gains and delay of the real arms. Nothing in the repo measures them.
 3. Arm base heights and the 508 mm spacing, until the plates are printed and bolted down.
 4. Table rails and legs, e-stop module, lamp and stop button sizes.

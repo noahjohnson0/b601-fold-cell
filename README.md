@@ -13,8 +13,8 @@ A two-arm cell designed for folding a washcloth, built around two **reBot Arm B6
   backend for the real arms is a stub);
 - an in-headset assembly guide that registers the cell to the real table and walks through the
   manual step by step;
-- an end-to-end latency chain for the teleop loop, from the hand's pose sample to the frame that
-  shows the arm move.
+- a latency chain for the teleop loop, from the hand's pose sample to the predicted display time
+  of the frame that shows the arm move.
 
 ![The cell model in MuJoCo](media/cell.png)
 
@@ -75,8 +75,8 @@ uv run mjpython scripts/quest_sim.py             # exports the scene, pushes it,
 The app finds the Mac by a UDP beacon on the local network. Hold a grip to move that side's arm,
 trigger to close the gripper; the left menu button opens an options menu (camera panels, which
 cell parts are shown, re-placing the cell). The headset can show the cell's three cameras (mast
-and both wrists) as panels, rendered on the headset or streamed from the Mac exactly as
-`foldcell/real_cell/cameras.py` renders them. The docstring of `scripts/quest_sim.py` lists every
+and both wrists) as panels, rendered on the headset or streamed from the Mac as JPEG frames rendered by
+`foldcell/real_cell/cameras.py`. The docstring of `scripts/quest_sim.py` lists every
 control. `scripts/quest_serve.py` serves a WebXR page instead of the app: it streams the controllers from
 the headset's browser but does not draw the cell.
 
@@ -99,10 +99,12 @@ not been used on the real table).
 ## Latency
 
 `foldcell/teleop/latency.py` timestamps each headset input sample through the loop (t0 pose
-sample on the headset ... t7 display of the first frame showing the arm move) and reports four
+sample on the headset ... t7 the predicted display time of the first frame showing the arm move:
+OpenXR's `predictedDisplayTime`, not an observed display) and reports four
 segments under the same names everywhere: `input_to_command`, `command_to_motion`,
 `motion_to_photon`, `hand_to_photon`. `quest_sim.py --record <file.jsonl>` writes every sample;
-`scripts/xr_lat/` breaks a record down by stage.
+`scripts/xr_lat/` breaks a record down by stage. Headset times are mapped to the Mac's clock with
+the lowest-round-trip ping offset, which assumes the network path is symmetric.
 
 Nothing in this chain has been measured on the headset or the real arm yet.
 `scripts/b601_step_response.py` measures `command_to_motion` on the sim drive model
