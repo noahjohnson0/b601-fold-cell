@@ -1,6 +1,6 @@
 # b601-fold-cell
 
-A two-arm cell for folding a washcloth, built around two **reBot Arm B601-DM** arms made by
+A two-arm cell designed for folding a washcloth, built around two **reBot Arm B601-DM** arms made by
 [Seeed Studio](https://www.seeedstudio.com/). This repository holds:
 
 - a MuJoCo model of the whole cell, built from Seeed's own arm description, with a drive model
@@ -13,8 +13,8 @@ A two-arm cell for folding a washcloth, built around two **reBot Arm B601-DM** a
   backend for the real arms is a stub);
 - an in-headset assembly guide that registers the cell to the real table and walks through the
   manual step by step;
-- an end-to-end latency chain for the teleop loop, from the hand's pose sample to the frame that
-  shows the arm move.
+- a latency chain for the teleop loop, from the hand's pose sample to the predicted display time
+  of the frame that shows the arm move.
 
 ![The cell model in MuJoCo](media/cell.png)
 
@@ -31,8 +31,9 @@ Everything here was designed **before the hardware arrived**. Nothing has been m
 real cell yet: the layout, reach and camera views are computed from CAD and Seeed's published
 model, and the drive model's friction, damping and rotor inertia are estimates. The backend for
 the real arms over CAN is a stub (`foldcell/teleop/arm_backend.py`, `TODO_CAN`); the sim backend
-is complete. Labels in `docs/real_cell_spec.md` say where each number comes from (vendor file,
-design choice, computed, or estimate).
+is complete. No fold has been run: there is no folding policy, fold scorer or recorded fold in
+this repository. Labels in `docs/real_cell_spec.md` say where each number comes from (vendor
+file, design choice, computed, or estimate).
 
 ## Setup
 
@@ -74,8 +75,8 @@ uv run mjpython scripts/quest_sim.py             # exports the scene, pushes it,
 The app finds the Mac by a UDP beacon on the local network. Hold a grip to move that side's arm,
 trigger to close the gripper; the left menu button opens an options menu (camera panels, which
 cell parts are shown, re-placing the cell). The headset can show the cell's three cameras (mast
-and both wrists) as panels, rendered on the headset or streamed from the Mac exactly as
-`foldcell/real_cell/cameras.py` renders them. The docstring of `scripts/quest_sim.py` lists every
+and both wrists) as panels, rendered on the headset or streamed from the Mac as JPEG frames rendered by
+`foldcell/real_cell/cameras.py`. The docstring of `scripts/quest_sim.py` lists every
 control. `scripts/quest_serve.py` serves a WebXR page instead of the app: it streams the controllers from
 the headset's browser but does not draw the cell.
 
@@ -98,21 +99,16 @@ not been used on the real table).
 ## Latency
 
 `foldcell/teleop/latency.py` timestamps each headset input sample through the loop (t0 pose
-sample on the headset ... t7 display of the first frame showing the arm move) and reports four
+sample on the headset ... t7 the predicted display time of the first frame showing the arm move:
+OpenXR's `predictedDisplayTime`, not an observed display) and reports four
 segments under the same names everywhere: `input_to_command`, `command_to_motion`,
 `motion_to_photon`, `hand_to_photon`. `quest_sim.py --record <file.jsonl>` writes every sample;
-`scripts/xr_lat/` breaks a record down by stage.
+`scripts/xr_lat/` breaks a record down by stage. Headset times are mapped to the Mac's clock with
+the lowest-round-trip ping offset, which assumes the network path is symmetric.
 
-Measured so far, with its record:
-
-| Segment | Where | p50 | p95 | Record |
-|---|---|---|---|---|
-| `command_to_motion`, 2 deg step, J1..J6 | sim drive model, 500 Hz feedback | 10 / 12 / 4 / 4 / 2 / 2 ms | 11.1 / 12 / 4 / 4 / 2 / 2 ms | `results/latency/step_response_sim_20261213T194753Z.json` |
-
-This is the drive model's delay to the first encoder count past the noise threshold, quantised
-by the 2 ms feedback period, not a measurement of the real arm. No end-to-end headset record is
-published yet; `scripts/b601_step_response.py --backend b601-dm` is the same measurement on the
-real arm once the CAN backend exists.
+Nothing in this chain has been measured on the headset or the real arm yet.
+`scripts/b601_step_response.py` measures `command_to_motion` on the sim drive model
+(`--backend sim`) and, once the CAN backend exists, on the real arm (`--backend b601-dm`).
 
 ## Layout
 
